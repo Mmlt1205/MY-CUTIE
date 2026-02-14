@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: #0f172a;
+  color: #f8fafc;
+  scroll-behavior: smooth;
+}
+
+/* One screen per section */
+section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 80px;
+  scroll-snap-align: start;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+/* Enable snap scrolling */
+html {
+  scroll-snap-type: y mandatory;
+}
+
+/* When visible */
+section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image */
+section img {
+  width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* Text */
+.text {
+  max-width: 500px;
+}
+
+.text h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.text p {
+  font-size: 1.4em;
+  line-height: 1.5;
+  color: #c7d2fe;
+}
+
+/* First section visible */
+section:first-child {
+  opacity: 1;
+  transform: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Section 1 -->
+<section class="active">
+  <div class="text">
+    <h1>It Started With You ✨</h1>
+    <p>Out of everyone in the world, somehow I found you.</p>
+  </div>
+  <img src="photo1.jpg" alt="">
+</section>
+
+<!-- Section 2 -->
+<section>
+  <div class="text">
+    <h1>My Favorite Person 🤍</h1>
+    <p>Every day feels better with you in it.</p>
+  </div>
+  <img src="photo2.jpg" alt="">
+</section>
+
+<!-- Section 3 -->
+<section>
+  <div class="text">
+    <h1>All Our Moments 🌙</h1>
+    <p>Every laugh. Every memory. Every late night.</p>
+  </div>
+  <img src="photo3.jpg" alt="">
+</section>
+
+<!-- Section 4 -->
+<section>
+  <div class="text">
+    <h1>My Safe Place ✦</h1>
+    <p>You feel like home to me.</p>
+  </div>
+  <img src="photo4.jpg" alt="">
+</section>
+
+<!-- Section 5 -->
+<section>
+  <div class="text">
+    <h1>Forever Us 💫</h1>
+    <p>I’ll always choose you. Happy Valentine’s Day.</p>
+  </div>
+  <img src="photo5.jpg" alt="">
+</section>
+
+<script>
+
+/* Reveal on scroll */
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, {
+  threshold: 0.5
+});
+
+sections.forEach(section => {
+  observer.observe(section);
+});
+
+</script>
+
+</body>
+</html>
